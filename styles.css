@@ -234,3 +234,6 @@ button,input,textarea{font:inherit;color:inherit}
   .chip{grid-area:s;justify-self:end}
   .row__acts{grid-area:a;justify-content:flex-start;margin-top:6px}
 }
+
+/* hidden attribute must win over layout display rules */
+[hidden]{display:none !important}
