@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مِيعاد — احجز موعدك في عيادة مَدَى للأسنان</title>
+<meta name="description" content="مِيعاد: نظام حجوزات مواعيد العيادات. احجز موعد أسنان في عيادة مَدَى، حي الملقا، الرياض.">
+<meta name="theme-color" content="#123B34">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="booking">
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="index.html">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11.5" stroke="currentColor" stroke-width="2.1"/><path d="M16 9.5V16l4.6 2.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="16" cy="16" r="1.6" fill="currentColor"/></svg>
+      </span>
+      <span class="brand__txt"><b>مِيعاد</b><small>نظام حجوزات العيادات</small></span>
+    </a>
+    <nav class="top__nav">
+      <a class="btn btn--ghost" href="dashboard.html">لوحة العيادة</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap page">
+
+  <section class="lede">
+    <p class="eyebrow">عيادة مَدَى للأسنان · حي الملقا، الرياض</p>
+    <h1>احجز موعدك في أربع خطوات</h1>
+    <p class="lede__sub">اختر العلاج والطبيب والوقت، ونؤكّد لك الموعد فوراً. المواعيد المعروضة هي مواعيد العيادة الفعلية، والوقت المحجوز لا يُحجز مرتين.</p>
+  </section>
+
+  <div class="booker">
+    <form class="steps" id="booking" novalidate>
+
+      <section class="step" data-step="1">
+        <header class="step__hd">
+          <span class="step__n">١</span>
+          <h2>العلاج</h2>
+          <span class="step__val" data-val="treatment"></span>
+        </header>
+        <div class="treatments" id="treatments" role="radiogroup" aria-label="العلاج"></div>
+      </section>
+
+      <section class="step is-locked" data-step="2">
+        <header class="step__hd">
+          <span class="step__n">٢</span>
+          <h2>الطبيب</h2>
+          <span class="step__val" data-val="doctor"></span>
+        </header>
+        <div class="doctors" id="doctors" role="radiogroup" aria-label="الطبيب"></div>
+        <p class="step__hint" id="doctors-hint">تُعرض الأطباء الذين يقدّمون العلاج المختار.</p>
+      </section>
+
+      <section class="step is-locked" data-step="3">
+        <header class="step__hd">
+          <span class="step__n">٣</span>
+          <h2>اليوم والوقت</h2>
+          <span class="step__val" data-val="slot"></span>
+        </header>
+        <div class="days" id="days" role="radiogroup" aria-label="اليوم"></div>
+        <div class="slots" id="slots" aria-live="polite">
+          <p class="slots__empty">اختر يوماً لعرض الأوقات المتاحة.</p>
+        </div>
+        <p class="legend"><span class="legend__dot"></span> الوقت المعلَّم بـ«محجوز» اختير مسبقاً ولا يمكن حجزه.</p>
+      </section>
+
+      <section class="step is-locked" data-step="4">
+        <header class="step__hd">
+          <span class="step__n">٤</span>
+          <h2>بياناتك</h2>
+        </header>
+        <div class="fields">
+          <label class="field">
+            <span>الاسم الكامل</span>
+            <input type="text" name="name" id="f-name" autocomplete="name" placeholder="مثال: سارة العتيبي" required>
+          </label>
+          <label class="field">
+            <span>رقم الجوال</span>
+            <input type="tel" name="phone" id="f-phone" inputmode="tel" autocomplete="tel" placeholder="05X XXX XXXX" dir="ltr" required>
+            <em class="field__err" id="f-phone-err" hidden>أدخل رقم جوال صحيح (٨ أرقام على الأقل).</em>
+          </label>
+          <label class="field field--wide">
+            <span>ملاحظة للعيادة <i>(اختياري)</i></span>
+            <textarea name="notes" id="f-notes" rows="2" placeholder="مثال: حساسية من البنسلين، أو أول زيارة"></textarea>
+          </label>
+        </div>
+        <div class="confirmbar">
+          <button type="submit" class="btn btn--primary" id="submit">تأكيد الحجز</button>
+          <p class="confirmbar__note">بالتأكيد أنت توافق على سياسة الإلغاء: يُلغى الموعد مجاناً قبل ٢٤ ساعة.</p>
+        </div>
+        <p class="formerr" id="form-err" hidden></p>
+      </section>
+
+    </form>
+
+    <aside class="side">
+      <div class="summary" id="summary">
+        <p class="summary__hd">ملخّص الموعد</p>
+        <dl class="summary__list" id="summary-list"></dl>
+        <p class="summary__clinic">
+          عيادة مَدَى للأسنان<br>
+          طريق الأمير محمد بن سلمان، حي الملقا، الرياض<br>
+          <span>الأحد–الخميس ١٠ ص – ١٠ م · السبت ٤ م – ١٠ م</span>
+        </p>
+      </div>
+    </aside>
+  </div>
+
+  <section class="done" id="done" hidden>
+    <div class="done__card">
+      <span class="done__tick" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <h2>تم تأكيد موعدك</h2>
+      <p class="done__code">رقم الحجز <b id="done-code">—</b></p>
+      <dl class="done__list" id="done-list"></dl>
+      <div class="done__acts">
+        <a class="btn btn--wa" id="done-wa" target="_blank" rel="noopener">تأكيد على واتساب</a>
+        <button class="btn btn--ghost" id="done-again" type="button">حجز موعد آخر</button>
+        <a class="btn btn--ghost" href="dashboard.html">لوحة العيادة</a>
+      </div>
+      <p class="done__note">وصل الموعد إلى العيادة وحُجز الوقت باسمك. احتفظ برقم الحجز.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <p><b>مِيعاد</b> — نظام حجوزات العيادات. نسخة تجريبية على عيادة مَدَى للأسنان.</p>
+    <p class="foot__demo">هذه نسخة تجريبية: الحجوزات تُحفظ في هذا المتصفح وحده، ولوحة العيادة مفتوحة بلا تسجيل دخول. في النسخة الفعلية تُحفظ الحجوزات في قاعدة بيانات مشتركة بين الأجهزة، ولوحة العيادة محمية بكلمة مرور.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
