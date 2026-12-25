@@ -71,10 +71,10 @@ button,input,textarea{font:inherit;color:inherit}
 .lede__sub{color:var(--muted);font-size:16.5px;max-width:56ch}
 
 /* ---------- booker layout ---------- */
-.booker{display:grid;grid-template-columns:1fr 336px;gap:28px;align-items:start}
+.booker{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:28px;align-items:start}
 @media(max-width:900px){.booker{grid-template-columns:1fr}}
-.steps{display:flex;flex-direction:column;gap:14px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;transition:opacity .2s,border-color .2s}
+.steps{display:flex;flex-direction:column;gap:14px;min-width:0}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;transition:opacity .2s,border-color .2s;min-width:0}
 .step.is-locked{opacity:.45;pointer-events:none}
 .step.is-active{border-color:var(--teal)}
 .step__hd{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
@@ -109,7 +109,7 @@ button,input,textarea{font:inherit;color:inherit}
 .dc__s{font-size:12.5px;color:var(--muted);display:block;margin-top:2px}
 
 /* ---------- days ---------- */
-.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin;min-width:0}
 .day{flex:0 0 auto;min-width:74px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 10px;cursor:pointer;transition:border-color .16s,background .16s}
 .day:hover{border-color:var(--line-2)}
 .day.is-on{border-color:var(--deep);background:var(--deep);color:#F7F3E7}
@@ -155,7 +155,7 @@ button,input,textarea{font:inherit;color:inherit}
 
 /* ---------- summary ---------- */
 .side{position:sticky;top:88px}
-@media(max-width:900px){.side{position:static;order:-1}}
+@media(max-width:900px){.side{position:static;order:2}}
 .summary{background:var(--deep);color:#EDE7DA;border-radius:var(--r-lg);padding:20px;box-shadow:var(--sh)}
 .summary__hd{font-family:var(--head);font-size:14px;color:#B9CFC6;margin-bottom:14px;letter-spacing:.02em}
 .summary__list{margin:0;display:flex;flex-direction:column;gap:10px}
